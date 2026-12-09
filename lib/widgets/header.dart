@@ -1,12 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../dashboard_data.dart';
+
 class Header extends StatelessWidget {
-  const Header({super.key});
+  final String studentName;
+  final String university;
+  final String? greeting;
+
+  const Header({
+    super.key,
+    this.studentName = 'Saron Kebede',
+    this.university = 'Jimma University',
+    this.greeting,
+  });
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final softText = scheme.onPrimary.withValues(alpha: 0.8);
+    final greetingText = greeting ?? getGreeting(DateTime.now().hour);
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -21,12 +33,12 @@ class Header extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Good Morning',
+                  greetingText,
                   style: TextStyle(color: softText, fontSize: 14),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Hana Tesfaye', // TODO: put your own name here
+                  studentName,
                   style: TextStyle(
                     color: scheme.onPrimary,
                     fontSize: 22,
@@ -40,7 +52,7 @@ class Header extends StatelessWidget {
                     const SizedBox(width: 4),
                     Flexible(
                       child: Text(
-                        'Addis Ababa University',
+                        university,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(color: softText),
                       ),
@@ -50,19 +62,10 @@ class Header extends StatelessWidget {
               ],
             ),
           ),
-          // To use a photo instead of initials, replace the CircleAvatar below with:
-          // const CircleAvatar(radius: 32, backgroundImage: AssetImage('assets/images/profile.png'))
           const CircleAvatar(
             radius: 32,
             backgroundColor: Colors.white,
-            child: Text(
-              'HT',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF3F51B5),
-              ),
-            ),
+            backgroundImage: AssetImage('assets/profile.jpg'),
           ),
         ],
       ),

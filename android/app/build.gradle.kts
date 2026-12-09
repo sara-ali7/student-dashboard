@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.example.student_dashboard"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
